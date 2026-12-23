@@ -1,8 +1,8 @@
 # Global Lotto API — MCP Server
 
-Official Model Context Protocol (MCP) server for **[Global Lotto API](https://globallottoapi.com/)** (`https://mcp.globallottoapi.com/mcp`).
+Official Model Context Protocol (MCP) server for **[Global Lotto API](https://globallottoapi.com/)**.
 
-Query verified, multi-source cross-checked lottery draw results, historical archives, and ticket prize evaluations across **9 regions and 41 games** directly inside Claude Desktop, Cursor, Windsurf, VS Code, or any MCP-compatible AI agent.
+This server exposes structured MCP tools over `stdio` (backed by the Global Lotto REST API at `https://api.globallottoapi.com/v1`) so AI assistants like Claude Desktop, Cursor, Windsurf, and VS Code can query verified, cross-checked lottery draw results, historical archives, draw schedules, and ticket prize evaluations across **9 regions and 41 games**.
 
 ## Supported Regions & Games (41 Games)
 
@@ -20,60 +20,52 @@ Query verified, multi-source cross-checked lottery draw results, historical arch
 
 ## Available MCP Tools
 
-1. **`list_games`** — List all 9 regions and 41 games with draw schedules, timezones, and entitlement codes.
+1. **`list_games`** — List all 9 regions and 41 games with draw schedules, timezones, and entitlement codes (`country` filter optional).
 2. **`get_latest_result`** — Fetch the latest cross-checked draw result (`country`, `game`).
-3. **`get_history`** — Query historical draws with optional `from_date`, `to_date`, and `limit`.
-4. **`check_ticket`** — Evaluate tickets (preserves leading zeros for 4D like `"0042"`, supports TOTO System Entry 6–12 numbers, Big/Small, iBet, Bonus/Powerball/Lucky Stars).
+3. **`get_history`** — Query historical draws with optional `from_date`, `to_date`, and `limit` (1–365).
+4. **`check_ticket`** — Evaluate tickets against draw results (preserves leading zeros for 4D like `"0042"`, supports TOTO System Entry 6–12 numbers, Big/Small, iBet, Bonus/Powerball/Lucky Stars).
+5. **`get_schedule`** — Retrieve upcoming draw schedules and local/UTC draw times.
 
-## Quick Setup
+## Installation & Setup
 
-1. Get a free API key at [globallottoapi.com/register](https://globallottoapi.com/register/).
+1. Create a free API key at [globallottoapi.com/register](https://globallottoapi.com/register/).
+2. Clone and install dependencies (Node.js 18+):
 
-### Option 1: Remote Streamable HTTP (Recommended)
+```bash
+git clone https://github.com/wb-data-api/globallottoapi-mcp.git
+cd globallottoapi-mcp
+npm install
+```
 
-For clients supporting Remote MCP (`Claude`, `Cursor`, `Windsurf`):
+### Claude Desktop / Cursor / VS Code Configuration (`stdio`)
 
 ```json
 {
   "mcpServers": {
     "global-lotto-api": {
-      "url": "https://mcp.globallottoapi.com/mcp",
-      "headers": {
-        "Authorization": "Bearer YOUR_GLOBAL_LOTTO_API_KEY"
+      "command": "node",
+      "args": ["/absolute/path/to/globallottoapi-mcp/index.js"],
+      "env": {
+        "GLOBAL_LOTTO_API_KEY": "YOUR_GLOBAL_LOTTO_API_KEY"
       }
     }
   }
 }
 ```
 
-### Option 2: `mcp-remote` Bridge (Claude Desktop)
-
-```json
-{
-  "mcpServers": {
-    "global-lotto-api": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "mcp-remote",
-        "https://mcp.globallottoapi.com/mcp",
-        "--header",
-        "Authorization: Bearer YOUR_GLOBAL_LOTTO_API_KEY"
-      ]
-    }
-  }
-}
-```
-
-### Option 3: Local Stdio Bridge (`node index.js`)
-
-Zero dependencies (Node.js 18+):
+### Docker
 
 ```bash
-git clone https://github.com/wb-data-api/globallottoapi-mcp.git
-cd globallottoapi-mcp
-GLOBAL_LOTTO_API_KEY=your_key_here node index.js
+docker build -t globallottoapi-mcp .
+docker run -i --rm -e GLOBAL_LOTTO_API_KEY=YOUR_GLOBAL_LOTTO_API_KEY globallottoapi-mcp
 ```
+
+### Environment Variables
+
+| Variable | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `GLOBAL_LOTTO_API_KEY` | Yes (for tool calls) | — | API key from [globallottoapi.com](https://globallottoapi.com/register/) |
+| `GLOBAL_LOTTO_API_URL` | No | `https://api.globallottoapi.com` | Override REST API base URL |
 
 ## Links & Compliance
 

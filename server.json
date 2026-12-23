@@ -1,16 +1,20 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
   "name": "com.globallottoapi/mcp",
-  "description": "Unified, cross-checked lottery draw results, historical queries, and ticket checking across 9 regions and 41 games (SG, MY, AU, UK, EU, TH, PH, BR, CA).",
-  "version": "1.0.0",
-  "remotes": [
+  "description": "Unified, cross-checked lottery draw results, historical queries, draw schedules, and ticket checking across 9 regions and 41 games (SG, MY, AU, UK, EU, TH, PH, BR, CA).",
+  "version": "1.1.0",
+  "packages": [
     {
-      "type": "streamable-http",
-      "url": "https://mcp.globallottoapi.com/mcp",
-      "headers": [
+      "registryType": "npm",
+      "identifier": "@globallottoapi/mcp-server",
+      "version": "1.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
         {
-          "name": "Authorization",
-          "description": "Bearer <YOUR_GLOBAL_LOTTO_API_KEY>",
+          "name": "GLOBAL_LOTTO_API_KEY",
+          "description": "API key from https://globallottoapi.com/register/",
           "isRequired": true,
           "isSecret": true
         }
