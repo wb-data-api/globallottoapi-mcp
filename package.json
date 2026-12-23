@@ -1,0 +1,34 @@
+{
+  "name": "@globallottoapi/mcp-server",
+  "version": "1.0.0",
+  "description": "MCP Server for Global Lotto API — unified, cross-checked lottery draw results, history, and ticket checker across 9 regions and 41 games (SG, MY, AU, UK, EU, TH, PH, BR, CA).",
+  "type": "module",
+  "main": "index.js",
+  "bin": {
+    "globallotto-mcp": "index.js"
+  },
+  "scripts": {
+    "start": "node index.js"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "lottery-api",
+    "4d-api",
+    "toto-api",
+    "euromillions",
+    "powerball",
+    "thai-lottery",
+    "pcso"
+  ],
+  "author": "Global Lotto API (contact@globallottoapi.com)",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Webest-Group/globallotto-mcp-server.git"
+  },
+  "homepage": "https://globallottoapi.com/guides/connect-claude-cursor-mcp-lottery-api/"
+}
