@@ -70,8 +70,8 @@ For clients supporting Remote MCP (`Claude`, `Cursor`, `Windsurf`):
 Zero dependencies (Node.js 18+):
 
 ```bash
-git clone https://github.com/Webest-Group/globallotto-mcp-server.git
-cd globallotto-mcp-server
+git clone https://github.com/wb-data-api/globallottoapi-mcp.git
+cd globallottoapi-mcp
 GLOBAL_LOTTO_API_KEY=your_key_here node index.js
 ```
 
